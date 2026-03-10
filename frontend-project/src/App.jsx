@@ -38,7 +38,7 @@ function App() {
 
   // 3. ฟังก์ชันบันทึกข้อมูล (POST)
   const writeData = async () => {
-    if (!key || !value) return alert('กรุณาใส่ชื่อเมนู และ ราคา ให้ครบถ้วน');
+    if (!key || !value) return alert('กรุณาใส่SecretKey และชื่อของคุณ');
     
     try {
       const response = await fetch(`${BASE_URL}/${SecretKey}/${Displayname}`, {
@@ -70,22 +70,22 @@ function App() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         
         <div>
-          <label>บัตร VIP (API Key):</label>
+          <label>บัตรSecretของคุณ (SecretKey):</label>
           <input 
             style={{ width: '100%', padding: '8px' }}
-            value={apiKey} 
+            value={SecretKey} 
             onChange={(e) => setApiKey(e.target.value)}
             placeholder="ใส่ KEY_READ หรือ KEY_WRITE" 
           />
         </div>
 
         <div>
-          <label>ชื่อเมนู (Key):</label>
+          <label>ชื่อ (Displayname):</label>
           <input 
             style={{ width: '100%', padding: '8px' }}
-            value={key} 
+            value={Displayname} 
             onChange={(e) => setKey(e.target.value)} 
-            placeholder="เช่น speed" 
+            placeholder="เช่น ชื่อและSecret Key ของคุณ" 
           />
         </div>
 
