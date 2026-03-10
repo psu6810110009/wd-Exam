@@ -1,12 +1,19 @@
 import { Controller, Get } from '@nestjs/common';
 import { AppService } from './app.service';
+import { Post, Param } from '@nestjs/common';
 
-@Controller()
+@Controller('api')
 export class AppController {
   constructor(private readonly appService: AppService) {}
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @Get(':SecretKey')
+  readData(@Param('SecretKey') SecretKey: string){
+    return this.appService.readData(SecretKey);
   }
+
+  @Post(':SecretKey/Displayname')
+  writeData(@Param('SecretKey') SecretKey: string, @Param('Displayname') Displayname: string) {
+    return this.appService.writeData(SecretKey, Displayname);
+  }
+
 }
